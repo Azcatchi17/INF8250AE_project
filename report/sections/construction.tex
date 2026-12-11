@@ -1,0 +1,51 @@
+\section{Environments with a prescribed optimum}
+\label{sec:construction}
+
+\subsection{Construction and knobs}
+\label{sec:knobs}
+
+Fix $\X$, a finite $\A$, a transition kernel $\P$ and a discount factor $\gamma$. The \emph{target} $\Qb\in\B(\X\times\A)$ is any bounded measurable function that is zero at terminal states, which are absorbing under $\P$.
+
+Let us check that the reward $\rP$ of \eqref{eq:reward} gives an MDP whose optimal action-value function is $\Qb$. First, the reward is bounded, since $|\rP|\le(1+\gamma)\|\Qb\|_\infty$. Next, with $r=\rP$, we have $\Ts\Qb=\Qb$ at once, because the integral term of $\Ts\Qb$ cancels that of \eqref{eq:reward}. By uniqueness of the fixed point of $\Ts$, every MDP $(\X,\A,\P,\R,\gamma)$ with mean reward $\rP$ has optimal action-value function $\Qs=\Qb$.
+
+Without loss of generality, we write the target as
+\begin{equation}
+\Qb(x,a) \;=\; \Vb(x) - c\,g(x,a),
+\qquad g\ge0,\quad \min_{a\in\A}g(x,a)=0\ \text{ for all } x,
+\label{eq:target}
+\end{equation}
+with a bounded function $\Vb$, a \emph{unit gap} $g$ and a \emph{gap scale} $c>0$. Under \eqref{eq:target} and \eqref{eq:reward}, we have $\Vs=\Vb$, the optimal actions at $x$ are the minimisers of $g(x,\cdot)$, and $\gap=c\,g$, for every kernel $\P$ and every $c>0$. Three modifications therefore leave $\Vs$ and the optimal actions unchanged, and they are the difficulty knobs of our experiments:
+(i) replacing $\P$ by another kernel $\P'$ with the same terminal states and recomputing $r_{\P'}$, which also keeps $\Qs$ fixed;
+(ii) changing the gap scale $c$, which rescales every action gap uniformly; and
+(iii) duplicating an action, with its transitions and target.
+
+\subsection{What the reward looks like}
+\label{sec:shaping}
+
+Substituting \eqref{eq:target} into \eqref{eq:reward} gives
+\begin{equation}
+\rP(x,a) \;=\; -c\,g(x,a) \;+\; \Big[\Vb(x)-\gamma\int\P(dx'|x,a)\,\Vb(x')\Big].
+\label{eq:shaping}
+\end{equation}
+The first term is the reward of a trivial MDP, which we call the \emph{gap MDP}: its optimal value function is zero, and maximising the immediate reward is optimal in it. The second term is the mean over $x'$ of $\gamma\Phi(x')-\Phi(x)$ with $\Phi=-\Vb$, a potential-based shaping term \citep{ng1999policy}. The gaps thus enter the immediate reward directly, whereas the optimal values must be recovered by bootstrapping.
+
+How misleading the immediate reward is depends on the size of the gaps relative to the one-step change of $\Vs$. To see this, let $\X\subset\mathbb{R}^d$ and let action $a$ move the state from $x$ to $x+\eta u_a+\sigma\xi$, with a unit vector $u_a$, a step length $\eta$ and zero-mean noise $\sigma\xi$. Our environments use the \emph{ascent} target, whose optimal action is the one best aligned with the gradient of $\Vb$:
+\begin{equation}
+g(x,a) \;=\; \max_{b\in\A}\ip{u_b}{\nabla\Vb(x)} - \ip{u_a}{\nabla\Vb(x)}.
+\label{eq:ascent}
+\end{equation}
+By a first-order Taylor expansion of $\Vb(x+\eta u_a+\sigma\xi)$, the action-dependent part of $\rP(x,a)$ is $(c-\gamma\eta)\ip{u_a}{\nabla\Vb(x)}$: the gap term contributes $c$ and the shaping term $-\gamma\eta$. We call $\ct=c/(\gamma\eta)$ the \emph{gap ratio}. To first order, when $\ct=1$ the immediate reward does not depend on the action; when $\ct>1$ it favours the optimal action; and when $\ct<1$ it favours the worst one, so a learner must bootstrap.
+
+\subsection{Value error, bias and regret}
+\label{sec:diagnostics}
+
+Knowing $\Qs$, we can measure errors directly. Let $\Qh$ be an estimate, $e=\Qh-\Qs$ its error and $\G$ a finite set of evaluation states. The mean squared error $\LQ$ and the bias $\BQ$ are the means of $e^2$ and $e$ over $\G\times\A$, not only over visited states. We call $\sqrt{\LQ}$ the \emph{value error}; overestimation is $\BQ>0$.
+
+We split the error as $e(x,a)=\bar e(x)+\tilde e(x,a)$, where $\bar e(x)$ is the mean of $e(x,\cdot)$ over the actions and $\tilde e$ is the \emph{centred part} of the error. We call $\sqrt{\EA}$ the \emph{centred error}, where $\EA$ is the mean of $\tilde e^{\,2}$ over $\G\times\A$. To see which part of the error can change the policy, let $\pih$ be greedy with respect to $\Qh$ and $a^*$ be optimal at $x$. If $\pih(x)$ is not optimal at $x$, writing the greedy choice $\Qh(x,\pih(x))\ge\Qh(x,a^*)$ with $\Qh=\Qs+e$ gives
+\begin{equation}
+0 \;<\; \gap(x,\pih(x)) \;\le\; e(x,\pih(x))-e(x,a^*) \;=\; \tilde e(x,\pih(x))-\tilde e(x,a^*).
+\label{eq:gapineq}
+\end{equation}
+The part $\bar e$ of the error is common to the actions of a state, so it has no effect on the greedy policy, however large it is. A wrong action can be picked only if its centred part $\tilde e$ exceeds that of an optimal action by at least its gap, which is $c\,g$ for the target \eqref{eq:target}. When the gaps are large relative to the centred error, the greedy policy can remain near-optimal even when the value error is not small. This matches the action-gap phenomenon \citep{farahmand2011action}. Condition \eqref{eq:gapineq} holds state by state, whereas $\sqrt{\EA}$ is an average, so two estimates with the same centred error can have different regrets.
+
+By \eqref{eq:pdl}, the regret is $\rho^\top(I-\gamma P^\pi)^{-1}\gap^\pi$ in a finite MDP, with transition matrix $P^\pi$ and $\gap^\pi(x)=\sum_a\pi(a|x)\gap(x,a)$. Otherwise, we average $\sum_{t<T}\gamma^t\gap(X_t,A_t)$ over length-$T$ trajectories.

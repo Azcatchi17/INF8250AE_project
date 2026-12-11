@@ -1,0 +1,10 @@
+# Q1 on the grid: transition noise at fixed Q*, for three step sizes.
+name: e1_noise_tab
+base:
+  env: {id: grid, slip: 0.1, target: unimodal, gap_ratio: 0.5, gamma: 0.95}
+  agent: {kind: qlearning, step_size: 0.1, epsilon: 1.0}
+  train: {steps: 500000, eval_every: 5000}
+axes:
+  - [{env.slip: 0.0}, {env.slip: 0.1}, {env.slip: 0.2}, {env.slip: 0.3}]
+  - [{agent.step_size: 0.05}, {agent.step_size: 0.1}, {agent.step_size: 0.2}]
+seeds: {first: 0, count: 20}

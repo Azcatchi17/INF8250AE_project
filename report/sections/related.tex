@@ -1,0 +1,8 @@
+\section{Related work}
+\label{sec:related}
+
+Benchmarks with knobs vary reward noise and problem size \citep{osband2020bsuite}, or transition noise, reward delay and reward density \citep{rajan2023mdp}. Transition knobs move the optimum (Figure~\ref{fig:construction}d), and none of these benchmarks exposes $\Qs$. In finite MDPs the optimum can be computed. Colosseum \citep{conserva2022hardness} reports exact regret and relates it to hardness measures that include the action gaps, and \citet{fu2019diagnosing} compute $\Qs$ on small tabular domains to diagnose deep Q-learning. We prescribe $\Qs$, so it is known on continuous state spaces too, whatever the dynamics.
+
+\citet{ibrahim2026converse} prescribe $\Vs$ and the cost of a noisy control-affine system with continuous actions, and solve for its drift. They generate dynamics, whereas we keep any dynamics, including an existing simulator, and solve for the reward. \citet{pleiss2026synthetic} prescribe an optimal policy and reward the closeness of each action to the optimal one. In the terms of Section~\ref{sec:shaping}, this is a gap MDP, to which our reward adds potential-based shaping \citep{ng1999policy}, which keeps the optimal policy.
+
+\citet{thrun1993issues} showed that a maximum over noisy estimates is biased upwards, more so with more noise or actions. Double DQN \citep{vanhasselt2016deep} removes this bias and can underestimate. On Atari, its authors measured overestimation against the return of the learned policy, and noted that overestimation common to all actions leaves the policy unchanged. \citet{farahmand2011action} explained by the regularity of the action gaps why a poor estimate can give a near-optimal policy.

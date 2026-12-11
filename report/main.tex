@@ -1,0 +1,96 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Reinforcement Learning Environments with a Known Optimal Action-Value Function},
+  pdfauthor={Ilyes Jamoussi, Paul Besse, Felix Paille Dowell}}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{enumitem}
+
+\makeatletter
+\renewcommand{\@noticestring}{INF8250AE course project, Polytechnique Montr\'eal, Fall 2026.}
+\makeatother
+
+% ---------------------------------------------------------------- notation
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\A}{\mathcal{A}}
+\renewcommand{\P}{\mathcal{P}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Qs}{Q^*}
+\newcommand{\Vs}{V^*}
+\newcommand{\pis}{\pi^*}
+\newcommand{\Qb}{\bar{Q}}
+\newcommand{\Vb}{\bar{V}}
+\newcommand{\Qh}{\hat{Q}}
+\newcommand{\pih}{\hat{\pi}}
+\newcommand{\Ts}{T^*}
+\newcommand{\rP}{r_{\P}}
+\newcommand{\gap}{\Delta}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\spn}{\mathrm{sp}}
+\newcommand{\ct}{\tilde{c}}
+\newcommand{\LQ}{L_Q}
+\newcommand{\BQ}{B_Q}
+\newcommand{\EA}{E_A}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+% numbers generated from the result files: \res{key}
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{??#1??}\fi}
+\input{generated/numbers}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{black}\bfseries,
+  commentstyle=\color{black!55},
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  aboveskip=4pt,
+  belowskip=2pt,
+}
+
+\title{Reinforcement Learning Environments with a\\ Known Optimal Action-Value Function}
+
+\author{%
+  Ilyes Jamoussi \\ Polytechnique Montr\'eal \\ \texttt{2205854}
+  \And
+  Paul Besse \\ Polytechnique Montr\'eal \\ \texttt{2484202}
+  \And
+  F\'elix Paille Dowell \\ Polytechnique Montr\'eal \\ \texttt{2256243}
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/construction}
+\input{sections/package}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,17 @@
+\begin{table}[h]
+\caption{Regret of the reference policies and of the learned greedy policies (Q-learning with $\alpha=0.1$ on the grid). Learned policies: mean over 20 seeds and 95\% bootstrap interval.}
+\label{tab:baselines}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting & Random & Myopic & Q-learning or DQN & Double DQN \\
+\midrule
+Grid, unimodal, $p=0.1$ & 1.71 & 1.22 & 0.039 [$0.035$, $0.043$] & -- \\
+Grid, multimodal, $p=0.1$ & 2.42 & 1.55 & 0.044 [$0.040$, $0.048$] & -- \\
+Square, unimodal, $\sigma=0.05$ & 0.53 & 0.54 & 0.012 [$0.011$, $0.013$] & 0.012 [$0.011$, $0.013$] \\
+Square, multimodal, $\sigma=0.05$ & 0.75 & 0.63 & 0.021 [$0.020$, $0.023$] & 0.021 [$0.018$, $0.027$] \\
+MountainCar, $\ct=1/2$ & 0.063 & 0.34 & 0.013 [$0.012$, $0.015$] & 0.015 [$0.013$, $0.017$] \\
+\bottomrule
+\end{tabular}
+\end{table}

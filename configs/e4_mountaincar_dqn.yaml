@@ -1,0 +1,12 @@
+# Baseline on MountainCar-v0 through the wrapper (Table 1).
+name: e4_mountaincar_dqn
+base:
+  env: {id: mountain_car, target: rest, gap_ratio: 0.5, gamma: 0.99}
+  agent: {kind: dqn, double: false, hidden: [128, 128], lr: 0.00025, batch_size: 64,
+          buffer_size: 100000, learning_starts: 1000, train_every: 1, target_update_every: 100,
+          eps_start: 1.0, eps_end: 0.05, eps_decay_steps: 10000}
+  train: {steps: 100000, eval_every: 5000}
+axes:
+  - [{env.gap_ratio: 0.5}]
+  - [{agent.double: false}, {agent.double: true}]
+seeds: {first: 0, count: 20}

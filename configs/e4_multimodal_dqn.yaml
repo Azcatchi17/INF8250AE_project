@@ -1,0 +1,13 @@
+# Baseline on the square with the multimodal target (Table 1).
+name: e4_multimodal_dqn
+base:
+  env: {id: square, n_actions: 4, copies: 1, target: multimodal, gap_ratio: 0.5, noise: 0.05,
+        step_size: 0.05, gamma: 0.95}
+  agent: {kind: dqn, double: false, hidden: [128, 128], lr: 0.00025, batch_size: 64,
+          buffer_size: 100000, learning_starts: 1000, train_every: 1, target_update_every: 100,
+          eps_start: 1.0, eps_end: 0.05, eps_decay_steps: 10000}
+  train: {steps: 100000, eval_every: 2500}
+axes:
+  - [{env.noise: 0.05}]
+  - [{agent.double: false}, {agent.double: true}]
+seeds: {first: 0, count: 20}

@@ -1,0 +1,14 @@
+# Selection of the learning rate and of the target-network period, on the tuning seeds.
+name: e0_tune_dqn
+base:
+  env: {id: square, n_actions: 4, copies: 1, target: unimodal, gap_ratio: 0.5, noise: 0.05,
+        step_size: 0.05, gamma: 0.95}
+  agent: {kind: dqn, double: false, hidden: [128, 128], lr: 0.00025, batch_size: 64,
+          buffer_size: 100000, learning_starts: 1000, train_every: 1, target_update_every: 100,
+          eps_start: 1.0, eps_end: 0.05, eps_decay_steps: 10000}
+  train: {steps: 100000, eval_every: 2500}
+axes:
+  - [{agent.double: false}, {agent.double: true}]
+  - [{agent.lr: 0.0000625}, {agent.lr: 0.000125}, {agent.lr: 0.00025}, {agent.lr: 0.0005}, {agent.lr: 0.001}]
+  - [{agent.target_update_every: 100}, {agent.target_update_every: 500}]
+seeds: {first: 1000, count: 5}

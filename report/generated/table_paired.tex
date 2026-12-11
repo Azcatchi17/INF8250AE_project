@@ -1,0 +1,22 @@
+\begin{table}[t]
+\caption{Regret of DQN minus regret of Double DQN, paired by seed, in units of $10^{-3}$ (mean over 20 seeds, 95\% bootstrap interval). Negative values favour DQN. Bold: interval without zero.}
+\label{tab:paired}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\ct=1/2$ & $\sigma=0$ & $\sigma=0.025$ & $\sigma=0.05$ & $\sigma=0.1$ \\
+\midrule
+2 actions & $-0.045\;[-0.096,\,0.0028]$ & -- & $-0.51\;[-1.8,\,0.83]$ & $-0.17\;[-1.5,\,1.3]$ \\
+4 actions & $-0.036\;[-0.093,\,0.029]$ & $-0.35\;[-0.98,\,0.25]$ & $0.32\;[-0.69,\,1.3]$ & $-0.10\;[-2.4,\,2.1]$ \\
+8 actions & $\mathbf{-1.6\;[-2.2,\,-0.88]}$ & -- & $-1.3\;[-2.6,\,0.0080]$ & $-2.3\;[-5.1,\,0.38]$ \\
+4+4 actions & $\mathbf{-0.24\;[-0.59,\,-0.014]}$ & -- & $0.050\;[-1.4,\,1.6]$ & $\mathbf{-3.8\;[-6.1,\,-1.2]}$ \\
+4, multimodal & -- & -- & $0.067\;[-5.2,\,3.8]$ & -- \\
+\midrule
+$\sigma=0.05$ & $\ct=1/8$ & $\ct=1/4$ & $\ct=1$ & $\ct=2$ \\
+\midrule
+4 actions & $\mathbf{-12\;[-16,\,-7.2]}$ & $\mathbf{-4.0\;[-6.4,\,-1.7]}$ & $0.23\;[-0.27,\,0.78]$ & $0.085\;[-0.20,\,0.36]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
